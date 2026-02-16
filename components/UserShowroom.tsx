@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { ShowroomItem } from '../types';
 import PdfCard from './PdfCard';
@@ -13,24 +12,28 @@ const UserShowroom: React.FC<UserShowroomProps> = ({ items, hasSearch, totalItem
   const [viewingItem, setViewingItem] = useState<ShowroomItem | null>(null);
 
   return (
-    <div className="max-w-7xl mx-auto w-full px-4 py-16 animate-in fade-in duration-700">
+    <div className="max-w-7xl mx-auto w-full px-4 py-24 animate-in fade-in duration-1000">
       {totalItems === 0 ? (
-        <div className="flex flex-col items-center justify-center py-40 text-center">
-          <div className="w-24 h-24 border border-dashed border-zinc-800 rounded-full flex items-center justify-center mb-8 bg-white/[0.02]">
-            <svg className="w-10 h-10 text-zinc-800" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <div className="flex flex-col items-center justify-center py-48 text-center">
+          <div className="w-32 h-32 border-2 border-dashed border-zinc-700 rounded-3xl flex items-center justify-center mb-10 bg-white/[0.03]">
+            <svg className="w-14 h-14 text-zinc-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
             </svg>
           </div>
-          <h3 className="mono text-2xl font-black uppercase tracking-[0.4em] text-zinc-700">No documents available</h3>
-          <p className="text-zinc-800 text-[10px] mt-4 uppercase tracking-[0.2em] font-bold">The repository is currently empty</p>
+          <h3 className="display text-3xl sm:text-4xl font-black text-white/90 drop-shadow-2xl mb-4">
+            NO DOCUMENTS AVAILABLE
+          </h3>
+          <p className="mono text-zinc-500 text-xs sm:text-sm tracking-[0.5em] font-bold">
+            REPOSITORY IS CURRENTLY DORMANT
+          </p>
         </div>
       ) : items.length === 0 && hasSearch ? (
-        <div className="text-center py-40 opacity-50">
-          <h3 className="mono text-xl font-bold uppercase tracking-widest text-zinc-500">Zero matches found</h3>
-          <p className="text-zinc-600 text-[10px] mt-2 uppercase tracking-[0.2em]">Try a different search query</p>
+        <div className="text-center py-48">
+          <h3 className="display text-3xl font-bold text-yellow-400 mb-6 animate-pulse">WE DON'T HAVE THAT YET</h3>
+          <p className="mono text-zinc-500 text-sm tracking-[0.4em] font-bold">ADJUST YOUR SEARCH PARAMETERS</p>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12">
           {items.map(item => (
             <PdfCard
               key={item.id}
@@ -43,57 +46,48 @@ const UserShowroom: React.FC<UserShowroomProps> = ({ items, hasSearch, totalItem
         </div>
       )}
 
-      {/* Modern PDF Viewer Modal */}
+      {/* PDF Viewer Modal */}
       {viewingItem && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-10">
+        <div className="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-12">
           <div
-            className="absolute inset-0 bg-black/95 backdrop-blur-xl"
+            className="absolute inset-0 bg-black/98 backdrop-blur-3xl"
             onClick={() => setViewingItem(null)}
           />
-          <div className="relative bg-zinc-950 w-full max-w-6xl h-full rounded-2xl shadow-2xl overflow-hidden flex flex-col border border-white/10 animate-in zoom-in-95 duration-300">
-            <div className="p-5 border-b border-white/5 flex items-center justify-between bg-zinc-900/40">
-              <div className="flex items-center gap-5">
-                 <div className="w-12 h-12 bg-zinc-800 rounded-xl flex items-center justify-center text-yellow-400 border border-white/10 overflow-hidden shadow-inner">
+          <div className="relative bg-zinc-950 w-full max-w-7xl h-full rounded-3xl shadow-[0_0_100px_rgba(0,0,0,0.9)] overflow-hidden flex flex-col border border-white/10 animate-in zoom-in-95 duration-500">
+            <div className="p-6 border-b border-white/10 flex items-center justify-between bg-zinc-900/80">
+              <div className="flex items-center gap-6">
+                 <div className="w-14 h-14 bg-zinc-800 rounded-2xl flex items-center justify-center text-yellow-400 border border-white/10 shadow-2xl overflow-hidden">
                    <img src="https://iili.io/qdBXNmF.png" alt="Logo" className="w-full h-full object-cover" />
                  </div>
-                 <div>
-                    <h4 className="mono font-bold text-sm sm:text-base text-white truncate max-w-xs sm:max-w-md uppercase tracking-tight">{viewingItem.curatorTitle}</h4>
-                    <p className="text-[9px] mono text-zinc-500 uppercase tracking-widest mt-1">Institutional Node: {viewingItem.id.substring(0,8)}</p>
+                 <div className="min-w-0">
+                    <h4 className="display font-bold text-sm sm:text-lg text-white truncate max-w-xs sm:max-w-xl">{viewingItem.curatorTitle}</h4>
+                    <p className="text-[10px] mono text-yellow-400/60 tracking-[0.4em] mt-1.5 font-bold">NODE: {viewingItem.id.substring(0,12)}</p>
                  </div>
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-4">
                 <a
                   href={viewingItem.dataUrl}
                   download={viewingItem.name}
-                  className="hidden sm:flex px-6 py-2.5 bg-yellow-400 text-black rounded-lg text-[10px] font-black uppercase tracking-[0.2em] hover:bg-yellow-300 transition-all items-center gap-2 active:scale-95 shadow-lg shadow-yellow-400/10"
+                  className="hidden sm:flex px-8 py-3.5 bg-yellow-400 text-black rounded-xl text-[11px] font-black tracking-[0.2em] hover:bg-yellow-300 transition-all items-center gap-3 active:scale-95 shadow-xl"
                 >
-                  Download Segment
+                  DOWNLOAD
                 </a>
                 <button
                   onClick={() => setViewingItem(null)}
-                  className="p-3 text-zinc-500 hover:text-white transition-colors hover:bg-white/5 rounded-xl border border-transparent hover:border-white/10"
+                  className="p-4 text-zinc-400 hover:text-white transition-all bg-white/5 hover:bg-white/10 rounded-2xl border border-white/10"
                 >
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  <svg className="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M6 18L18 6M6 6l12 12" />
                   </svg>
                 </button>
               </div>
             </div>
-            <div className="flex-grow bg-[#1a1a1a]">
+            <div className="flex-grow bg-[#0a0a0a]">
               <iframe
                 src={`${viewingItem.dataUrl}#toolbar=1&navpanes=0&scrollbar=1`}
                 className="w-full h-full border-none"
                 title={viewingItem.name}
               />
-            </div>
-            <div className="sm:hidden p-4 bg-zinc-900 border-t border-white/5">
-                <a
-                  href={viewingItem.dataUrl}
-                  download={viewingItem.name}
-                  className="w-full py-4 bg-yellow-400 text-black rounded-xl text-[11px] font-black uppercase tracking-[0.2em] flex items-center justify-center gap-2"
-                >
-                  Download Free
-                </a>
             </div>
           </div>
         </div>

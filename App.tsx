@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useMemo } from 'react';
 import { ShowroomItem } from './types';
 import AdminDashboard from './components/AdminDashboard';
@@ -12,13 +11,10 @@ const App: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [isAdmin, setIsAdmin] = useState(false);
 
-  // Check for admin path in URL: ?path=admin
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     if (params.get('path') === 'admin') {
       setIsAdmin(true);
-    } else {
-      setIsAdmin(false);
     }
   }, []);
 
@@ -79,8 +75,8 @@ const App: React.FC = () => {
   };
 
   const filteredItems = useMemo(() => {
-    if (!searchQuery.trim()) return items;
-    const query = searchQuery.toLowerCase();
+    const query = searchQuery.toLowerCase().trim();
+    if (!query) return items;
     return items.filter(item => 
       item.curatorTitle.toLowerCase().includes(query) ||
       item.category.toLowerCase().includes(query) ||
@@ -89,46 +85,42 @@ const App: React.FC = () => {
   }, [items, searchQuery]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-transparent text-white selection:bg-yellow-400 selection:text-black">
+    <div className="flex-grow flex flex-col w-full">
       {/* Navigation Header */}
-      <header className="sticky top-0 z-50 w-full bg-black/70 backdrop-blur-xl border-b border-white/5">
-        <div className="max-w-7xl mx-auto px-4 h-20 flex items-center justify-between gap-6">
-          <div className="flex items-center gap-4 shrink-0">
-            <div className="w-10 h-10 bg-yellow-400 rounded flex items-center justify-center overflow-hidden shadow-[0_0_15px_rgba(251,191,36,0.3)]">
+      <header className="sticky top-0 z-50 w-full bg-black/85 backdrop-blur-2xl border-b border-white/10 shadow-2xl">
+        <div className="max-w-7xl mx-auto px-4 h-24 flex items-center justify-between gap-6">
+          <div className="flex items-center gap-5 shrink-0">
+            <div className="w-12 h-12 bg-yellow-400 rounded-xl flex items-center justify-center overflow-hidden shadow-[0_0_25px_rgba(251,191,36,0.4)]">
               <img src="https://iili.io/qdBXNmF.png" alt="Logo" className="w-full h-full object-cover" />
             </div>
             <div className="hidden sm:block">
-              <h1 className="mono text-lg font-bold tracking-tighter uppercase leading-none">
-                Cape Coast <span className="text-yellow-400">Technical Institute</span>
+              <h1 className="display text-base md:text-lg font-bold tracking-widest leading-none text-white">
+                CAPE COAST <span className="text-yellow-400">TECHNICAL</span>
               </h1>
-              <p className="mono text-[9px] text-zinc-500 tracking-[0.3em] uppercase mt-1">
-                {isAdmin ? 'Management Interface' : 'Digital Archive'}
+              <p className="mono text-[10px] text-zinc-400 tracking-[0.4em] mt-2 font-bold opacity-70">
+                {isAdmin ? 'ADMINISTRATIVE CONSOLE' : 'DIGITAL ARCHIVE'}
               </p>
             </div>
           </div>
           
-          <div className="flex items-center gap-4 md:gap-6 flex-grow justify-end max-w-3xl">
-            {/* Search Button/Input Interface - Located before MECH 2A */}
-            <div className="relative group w-full max-w-[200px] sm:max-w-xs transition-all duration-300">
+          <div className="flex items-center gap-4 md:gap-8 flex-grow justify-end max-w-4xl">
+            {/* High Visibility Search */}
+            <div className="relative group w-full max-w-[200px] sm:max-w-md">
               <input
                 type="text"
-                placeholder="Search resources..."
+                placeholder="SEARCH ARCHIVE..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full bg-white/5 border border-white/10 rounded-lg py-2 pl-10 pr-4 text-[11px] mono focus:outline-none focus:ring-1 focus:ring-yellow-400/50 focus:border-yellow-400/50 transition-all placeholder:text-zinc-600 uppercase"
+                className="w-full bg-white/[0.05] border border-white/20 rounded-xl py-3.5 pl-12 pr-4 text-[11px] mono font-bold focus:outline-none focus:ring-2 focus:ring-yellow-400/30 focus:border-yellow-400/50 transition-all placeholder:text-zinc-600 tracking-widest"
               />
-              <button 
-                className="absolute left-3 top-2.5 text-zinc-500 group-focus-within:text-yellow-400 transition-colors"
-                aria-label="Search"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
+              <div className="absolute left-4 top-4 text-zinc-500 group-focus-within:text-yellow-400 transition-colors">
+                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
-              </button>
+              </div>
             </div>
 
-            {/* MECH 2A Branding at the end */}
-            <span className="mono text-yellow-400 font-bold text-lg md:text-xl tracking-widest uppercase shrink-0 drop-shadow-[0_0_8px_rgba(251,191,36,0.3)]">
+            <span className="display text-yellow-400 font-bold text-xl md:text-2xl tracking-widest shrink-0 vibrant-text drop-shadow-[0_0_15px_rgba(251,191,36,0.3)]">
               MECH 2A
             </span>
           </div>
@@ -154,23 +146,23 @@ const App: React.FC = () => {
         )}
       </main>
 
-      {/* Footer */}
-      <footer className="bg-black/40 backdrop-blur-sm border-t border-white/5 py-12">
-        <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-8 text-center md:text-left opacity-70 hover:opacity-100 transition-opacity">
-          <div className="flex flex-col gap-1">
-            <span className="mono text-xs font-bold tracking-tight text-white uppercase">Cape Coast Technical Institute</span>
-            <span className="mono text-[9px] text-zinc-500 uppercase tracking-widest">Mechanical Engineering Dept</span>
+      {/* High Contrast Footer */}
+      <footer className="bg-black/70 backdrop-blur-md border-t border-white/10 py-16 mt-auto">
+        <div className="max-w-7xl mx-auto px-4 flex flex-col md:flex-row justify-between items-center gap-10">
+          <div className="flex flex-col gap-2 items-center md:items-start text-center md:text-left">
+            <span className="display text-xs font-bold text-white">CAPE COAST TECHNICAL INSTITUTE</span>
+            <span className="mono text-[10px] text-zinc-500 tracking-[0.4em] font-bold">MECHANICAL ENGINEERING DIVISION</span>
           </div>
           
           <div className="flex flex-col items-center">
-            <p className="text-zinc-300 text-[10px] mono uppercase tracking-widest font-bold border border-white/10 px-6 py-2 rounded-full">
+            <p className="text-zinc-100 text-[11px] mono tracking-[0.2em] font-black border-2 border-yellow-400/20 px-8 py-3 rounded-full bg-white/[0.02] shadow-inner">
               &copy; ELLIRON'S INVENTORY
             </p>
           </div>
 
-          <div className="flex gap-6 text-[9px] mono text-zinc-500 uppercase tracking-widest font-bold">
-            <a href="#" className="hover:text-yellow-400 transition-colors">Protocol</a>
-            <a href="#" className="hover:text-yellow-400 transition-colors">Safety</a>
+          <div className="flex gap-8 text-[10px] mono text-zinc-400 font-bold">
+            <a href="#" className="hover:text-yellow-400 transition-all hover:tracking-[0.4em]">PROTOCOL</a>
+            <a href="#" className="hover:text-yellow-400 transition-all hover:tracking-[0.4em]">SAFETY</a>
           </div>
         </div>
       </footer>
